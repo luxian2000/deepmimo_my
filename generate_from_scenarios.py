@@ -2,8 +2,9 @@ import deepmimo as dm
 import numpy as np
 from pathlib import Path
 
+scenario = "city_2_chicago_28"
 # Load scenario (get original ray-tracing data)
-dataset = dm.load("/Users/luxian/GitSpace/deepmimo_my/deepmimo_scenarios/city_0_newyork_28")
+dataset = dm.load(f"/Users/luxian/GitSpace/deepmimo_my/deepmimo_scenarios/{scenario}")
 
 # Generate channel matrices (this is the actual "generation"!)
 dataset.compute_channels()
@@ -18,7 +19,7 @@ else:
 # Format: [num_users, num_ue_antennas, num_bs_antennas, num_subcarriers]
 
 # Save channel matrices to NumPy compressed format (.npz)
-output_dir = Path("/Users/luxian/GitSpace/deepmimo_my/deepmimo_scenarios/city_0_newyork_28")
+output_dir = Path(f"/Users/luxian/GitSpace/deepmimo_my/deepmimo_scenarios/{scenario}")
 output_file = output_dir / "channels.npz"
 
 if isinstance(dataset.channels, list):
