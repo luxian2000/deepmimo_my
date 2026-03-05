@@ -13,6 +13,6 @@ matching_scenarios = dm.search(query)
 print(matching_scenarios)
 
 # 下载场景
-scenario_name = 'city_2_chicago_28' # 替换为你想下载的场景名
+scenario_name = 'city_0_newyork_28' # 替换为你想下载的场景名
 download_path = dm.download(scenario_name)
 print(f"场景已下载到: {download_path}")
